@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Diagnóstico · iPad Hub</title>
+<link rel="icon" href="icons/hub.png">
+<link rel="stylesheet" href="hub.css">
+</head><body class="diag">
+<a href="index.html">‹ iPad Hub</a>
+<h1>Diagnóstico</h1>
+<p>Compara estos resultados en Safari y en el navegador de tu red. Las pruebas no piden contraseñas ni envían resultados.</p>
+<section><h2>Navegador y almacenamiento</h2>
+<p id="js">JavaScript sin ejecutar. Actívalo o usa otro navegador.</p>
+<output id="storage"></output>
+<a href="diagnostico.html">Recargar para comprobar persistencia</a>
+<button id="forget">Borrar marca de prueba</button>
+</section>
+<section><h2>Red y certificados</h2>
+<p id="protocol"></p>
+<button id="check">Probar conexión con el sitio</button>
+<output id="network" aria-live="polite"></output>
+<a href="http://example.com/">Probar HTTP</a>
+<a href="https://example.com/">Probar HTTPS</a>
+<a href="https://is-yaellopez.github.io/iPadHub/diagnostico.html">HTTPS de iPad Hub</a>
+<p>En los dos primeros enlaces busca «Example Domain» y comprueba la dirección final. Una red cautiva puede mostrar su propia página. Si el navegador cambia a HTTPS, HTTP por separado queda sin confirmar. Usa Atrás para volver.</p>
+<p>En HTTPS revisa el dominio y el indicador de seguridad. Si aparece una alerta de certificado, detente. Comprueba la fecha del iPad y usa otra red de confianza. Esta página no puede inspeccionar la cadena de certificados.</p>
+</section>
+<section><h2>Audio MP3</h2>
+<audio id="sound" controls preload="none" src="media/olas.mp3"></audio>
+<output id="soundStatus"></output>
+<p>Inicia Olas y abre la vista de lectura mientras suena.</p>
+<button id="switch">Abrir lectura de prueba</button>
+<div id="reading" hidden><h2>La orilla</h2><p>El agua refleja las primeras luces de la mañana. Espera unos segundos sin tocar el reproductor y regresa.</p><button id="back">Volver de la lectura</button></div>
+<output id="result" aria-live="polite"></output></section>
+<section><h2>Video MP4</h2>
+<video id="movie" controls preload="none" webkit-playsinline playsinline src="media/prueba.mp4"></video>
+<output id="movieStatus"></output>
+<p>Busca seis segundos de movimiento en color y escucha el sonido. El sistema puede pausar el MP3 al iniciar el video.</p></section>
+<section id="end"><h2>Portal cautivo y enlaces</h2>
+<p>Si tu red propia ofrece un enlace autorizado al diagnóstico, ábrelo desde la ventana de bienvenida. Comprueba si puedes volver desde los enlaces externos, recargar la marca y usar los controles multimedia. Una ventana que se cierra al conectarte limita la prueba.</p>
+<a href="#confirmed">Probar enlace interno</a>
+<p id="confirmed">Si al tocar el enlace aparece <strong>#confirmed</strong> en la dirección o se resalta este texto, la navegación interna funciona.</p>
+<p>El asistente de configuración no garantiza acceso a Safari. Esta herramienta no activa el dispositivo ni sustituye la cuenta del propietario.</p>
+<a href="index.html">Volver al escritorio</a>
+</section>
+<script src="diagnostico.js"></script></body></html>

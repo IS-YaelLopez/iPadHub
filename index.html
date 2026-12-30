@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="iPad Hub">
+<meta name="referrer" content="no-referrer">
+<title>iPad Hub</title>
+<link rel="apple-touch-icon" href="icons/hub.png">
+<link rel="icon" href="icons/hub.png">
+<link rel="stylesheet" href="hub.css">
+</head>
+<body>
+<div id="wall"></div>
+<div id="desktop">
+<header><span id="brand">iPad Hub <svg width="19" height="16" viewBox="0 0 20 16" aria-hidden="true"><path fill="white" d="M0 5Q10 -4 20 5L18 7Q10 0 2 7ZM4 9Q10 3 16 9L14 11Q10 7 6 11ZM7 13Q10 10 13 13L10 16Z"/></svg></span>
+<button id="plus" aria-label="Agregar enlace" title="Agregar enlace"><svg viewBox="0 0 24 24"><path d="M12 3V21M3 12H21"/></svg></button><button id="settings" aria-label="Ajustes" title="Ajustes"><svg viewBox="0 0 24 24"><path d="M10 2H14L15 5 17 6 20 5 22 9 20 11V13L22 15 20 19 17 18 15 19 14 22H10L9 19 7 18 4 19 2 15 4 13V11L2 9 4 5 7 6 9 5Z"/><circle cx="12" cy="12" r="3.4"/></svg></button></header>
+<div class="hero">
+<div id="time"></div><div id="date"></div>
+<form id="address"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input id="url" type="text" aria-label="Buscar o escribir dirección web" placeholder="Buscar o escribir dirección web" autocomplete="off" autocapitalize="off" spellcheck="false"><button aria-label="Ir"><svg viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12 13 19"/></svg></button></form>
+</div>
+<main id="apps" aria-label="Accesos directos"></main>
+<nav id="pages" aria-label="Pantallas"></nav>
+<nav id="dock" aria-label="Aplicaciones"></nav>
+<noscript>Activa JavaScript para abrir el escritorio. <a href="diagnostico.html">Diagnóstico</a></noscript>
+</div>
+<div id="overlay" hidden>
+<section id="window" role="dialog" aria-labelledby="title">
+<div id="bar"><button id="close">Cerrar</button><h1 id="title" tabindex="-1"></h1></div>
+<div id="inside">
+<div id="player" hidden><img class="cover" src="icons/music.png" alt=""><h2 id="track">Olas · 30 s</h2>
+<audio id="audio" controls preload="none" src="media/olas.mp3"></audio><p id="audioError" role="alert"></p></div>
+<div id="view"></div>
+</div>
+</section>
+</div>
+<button id="now" hidden aria-label="Volver a Música">♫ Música</button>
+<button id="home" aria-label="Inicio" title="Inicio"><span></span></button>
+<div id="notice" role="status" hidden></div>
+<script src="hub.js"></script>
+</body>
+</html>
