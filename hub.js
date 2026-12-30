@@ -199,7 +199,7 @@ function choose(kind,accept,max,fn){
 }
 function play(src,name){
  $('track').textContent=name;$('audioError').textContent='';
- audio.src=src;
+ notice.hidden=true;audio.src=src;
  var request=audio.play();
  if(request && request.catch){request.catch(function(){note('Toca Reproducir o prueba con otro MP3.');});}
 }
@@ -235,6 +235,12 @@ function pdf(src,name){
  el(view,'h2',name);
  el(view,'p','Si el visor queda en blanco o solo muestra una página, abre el PDF aparte. Usa Atrás para regresar.');
  link(view,'Abrir PDF aparte',src,'primary');
+ if(src==='media/guia.pdf'){
+  btn(view,'Ver guía como imagen',function(){
+   open('Guía rápida');btn(view,'‹ PDF',function(){pdf();});
+   var guide=el(view,'img',null);guide.src='media/guia.jpg';guide.alt='Guía rápida del escritorio';guide.style.width='100%';
+  });
+ }
  btn(view,'Guía en HTML',books);
  choose('pdf','application/pdf,.pdf',12,pdf);
  var frame=el(view,'iframe',null,'pdf');frame.title=name;frame.src=src;
@@ -296,7 +302,7 @@ $('settings').onclick=settings;$('plus').onclick=function(){manage(false);};
 $('close').onclick=close;$('now').onclick=music;
 $('overlay').onclick=function(e){if(e.target===this){close();}};
 audio.onplay=audio.onpause=audio.onended=updateAudio;
-audio.onerror=function(){$('audioError').textContent='No se pudo abrir el audio. Prueba Olas o un MP3 compatible.';updateAudio();};
+audio.onerror=function(){$('audioError').textContent='No se pudo abrir el audio. Si el selector local falla, usa Olas o un enlace HTTPS directo a un MP3.';updateAudio();};
 document.onkeydown=function(e){
  if(e.keyCode===27){close();}
  if(!$('overlay').hidden || e.target.tagName==='INPUT'){return;}
